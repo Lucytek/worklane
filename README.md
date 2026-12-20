@@ -32,6 +32,16 @@ sudo systemctl enable --now workline
 
 `journalctl -u workline` mostra gli aggiornamenti e le fonti che non hanno risposto. Porta e frequenza si cambiano in `workline.service`. Se `which node` non risponde `/usr/bin/node`, va corretto anche il percorso; un Node installato nella cartella personale (per esempio con nvm) non è visibile al servizio.
 
+### Aggiornarlo
+
+Con una copia del repository nella cartella personale (`git clone https://github.com/Lucytek/workline.git`), questo comando scarica le novità, esegue le prove, copia i file in `/opt/workline` e riavvia il sito:
+
+```sh
+bash ~/workline/deploy/aggiorna-sito.sh
+```
+
+Se una prova fallisce si ferma senza toccare il sito. Gli annunci già raccolti restano; le fonti nuove compaiono al primo aggiornamento, entro 3 ore. Le modifiche a `config` vanno fatte nel repository: quelle fatte a mano in `/opt/workline` verrebbero sovrascritte.
+
 Per aprirlo a internet serve un dominio e un proxy con HTTPS (per esempio Caddy) davanti alla porta 3000.
 
 ## Da dove arrivano gli annunci
@@ -100,5 +110,8 @@ Sono controlli automatici sul testo: riducono gli errori ma non garantiscono ogn
 | `public/casa.svg` | Disegno in apertura |
 | `test/` | Prove delle regole |
 | `deploy/workline.service` | Servizio per Linux |
+| `deploy/aggiorna-sito.sh` | Scarica le novità da GitHub e aggiorna il sito |
 
-Sviluppato da [Lucytek](https://github.com/Lucytek).
+## Licenza
+
+[MIT](LICENSE). Sviluppato da [Lucytek](https://github.com/Lucytek).
