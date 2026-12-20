@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lavori e commissioni da fare da casa, aperti a chi vive in Italia. Soltanto offerte chiare: cosa fare, quanto pagano, come candidarsi.">
+  <meta name="author" content="Lucytek">
+  <meta name="theme-color" content="#ffd43b">
+  <title>Workline: il lavoro viene a casa tua</title>
+  <link rel="icon" href="/icona.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/stile.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <header class="testata">
+    <a class="marchio" href="/">Workline</a>
+  </header>
+
+  <form class="apertura" id="filtri" role="search">
+    <div class="invito">
+      <h1>Il lavoro viene a casa tua</h1>
+      <p>Qui trovi soltanto offerte chiare e dirette: cosa c'è da fare, quanto pagano e come candidarti.</p>
+      <label class="ricerca">
+        <span class="nascosto">Cerca per ruolo o azienda</span>
+        <input type="search" name="testo" placeholder="Cosa sai fare? Es. grafica" autocomplete="off">
+      </label>
+      <fieldset class="genere">
+        <legend class="nascosto">Cosa cerchi</legend>
+        <label><input type="radio" name="genere" value="" checked> Tutto</label>
+        <label><input type="radio" name="genere" value="commissione"> Commissioni</label>
+        <label><input type="radio" name="genere" value="posto"> Posti di lavoro</label>
+      </fieldset>
+    </div>
+    <img class="disegno" src="/casa.svg" alt="" width="640" height="500">
+
+    <button type="button" class="apri-filtri" id="apri-filtri" aria-expanded="false" aria-controls="scelte">Filtri</button>
+    <div class="scelte" id="scelte">
+      <label class="spunta"><input type="checkbox" name="diretto"> Senza account</label>
+      <label class="spunta"><input type="checkbox" name="salvati"> Salvati</label>
+    </div>
+  </form>
+
+  <main>
+    <section class="offerte" aria-label="Offerte">
+      <div class="conteggio">
+        <p id="conteggio" role="status">Carico le offerte…</p>
+        <button type="button" id="azzera" hidden>Togli i filtri</button>
+        <p class="aggiornato" id="aggiornato"></p>
+      </div>
+      <ul class="elenco" id="elenco"></ul>
+      <button type="button" class="altri" id="altri" hidden>Mostra altre offerte</button>
+    </section>
+    <article class="dettaglio" id="dettaglio" aria-label="Dettaglio offerta"></article>
+  </main>
+
+  <footer class="piede">Sviluppato da <a href="https://github.com/Lucytek">Lucytek</a></footer>
+</body>
+</html>

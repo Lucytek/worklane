@@ -1,0 +1,19 @@
+[
+  { "nome": "Connect.gt", "sistema": "nodebb", "sito": "connect.gt", "sezione": "42", "paese": "Italia" },
+  { "nome": "WordPress Jobs", "sistema": "wordpress", "sito": "jobs.wordpress.net" },
+  { "nome": "Blender Artists", "sistema": "discourse", "sito": "blenderartists.org", "sezione": "paid-work/53" },
+  { "nome": "forum McNeel (Rhino)", "sistema": "discourse", "sito": "discourse.mcneel.com", "sezione": "jobs-portfolios/35" },
+  { "nome": "forum Unreal Engine", "sistema": "discourse", "sito": "forums.unrealengine.com", "sezione": "job-offerings/76" },
+  { "nome": "forum three.js", "sistema": "discourse", "sito": "discourse.threejs.org", "sezione": "jobs/9" },
+  { "nome": "forum FreeCAD", "sistema": "discourse", "sito": "forum.freecad.org", "sezione": "job-offers/26" },
+  { "nome": "forum Arduino", "sistema": "discourse", "sito": "forum.arduino.cc", "sezione": "jobs/42" },
+  { "nome": "community Make", "sistema": "discourse", "sito": "community.make.com", "sezione": "hire-help/74" },
+  { "nome": "community n8n", "sistema": "discourse", "sito": "community.n8n.io", "sezione": "jobs/13", "risposteChiuse": true },
+  { "nome": "forum Frappe", "sistema": "discourse", "sito": "discuss.frappe.io", "sezione": "job/63" },
+  { "nome": "Discourse Meta", "sistema": "discourse", "sito": "meta.discourse.org", "sezione": "marketplace/14" },
+  { "nome": "forum Bubble", "sistema": "discourse", "sito": "forum.bubble.io", "sezione": "jobs-freelance/13" },
+  { "nome": "forum Ionic", "sistema": "discourse", "sito": "forum.ionicframework.com", "sezione": "jobs/15" },
+  { "nome": "forum OpenCV", "sistema": "discourse", "sito": "forum.opencv.org", "sezione": "gigs-and-jobs/10" },
+  { "nome": "forum Defold", "sistema": "discourse", "sito": "forum.defold.com", "sezione": "work-for-hire/17" },
+  { "nome": "community WeWeb", "sistema": "discourse", "sito": "community.weweb.io", "sezione": "jobs/22" }
+]

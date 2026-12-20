@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 500">
+  <defs>
+    <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0ff"/><stop offset="1" stop-color="#fff3d6"/></linearGradient>
+    <linearGradient id="luce" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="cupola" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e23d4e"/><stop offset=".35" stop-color="#ff7d7d"/><stop offset="1" stop-color="#f04a58"/></linearGradient>
+    <linearGradient id="legno" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6a56b"/><stop offset="1" stop-color="#e58a4e"/></linearGradient>
+    <linearGradient id="schermo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef1ff"/></linearGradient>
+    <linearGradient id="vaso" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e3dcf7"/></linearGradient>
+    <linearGradient id="pelo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#464468"/><stop offset="1" stop-color="#2c2a48"/></linearGradient>
+    <clipPath id="vetro"><path d="M246 316V146a84 84 0 0 1 168 0v170z"/></clipPath>
+    <clipPath id="sopra"><path d="M0 0h640v384H0z"/></clipPath>
+    <g id="foglia"><path d="M0 0C8-15 28-19 42-2C30 13 10 14 0 0z"/><path d="M3 0Q20-5 36-2" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round"/></g>
+  </defs>
+
+  <circle cx="330" cy="238" r="222" fill="#ffe284"/>
+
+  <!-- Finestra -->
+  <path d="M232 330V146a98 98 0 0 1 196 0v184z" fill="#fff"/>
+  <g clip-path="url(#vetro)">
+    <path d="M240 50h180v280H240z" fill="url(#cielo)"/>
+    <circle cx="372" cy="150" r="46" fill="#fff" opacity=".35"/>
+    <circle cx="372" cy="150" r="28" fill="#ffb02e"/>
+    <path d="M262 142a13 13 0 0 1 13-13 19 19 0 0 1 36-3 15 15 0 0 1 7 29h-44a13 13 0 0 1-12-13z" fill="#fff"/>
+    <path d="M240 236q46-44 96-12t92-18v130H240z" fill="#7ddca6"/>
+    <path d="M240 268q60-34 190 2v70H240z" fill="#43bd80"/>
+  </g>
+  <path d="M330 62v260M246 190h168" stroke="#fff" stroke-width="8"/>
+  <rect x="218" y="318" width="224" height="15" rx="7" fill="#fff"/>
+  <path d="M232 333h196v5H232z" fill="#e9b92d" opacity=".45"/>
+
+  <!-- Pianta appesa -->
+  <path d="M548 0v58M548 46l-32 44M548 46l32 44" fill="none" stroke="#8a5a3a" stroke-width="2.5" stroke-linecap="round"/>
+  <g fill="#2fa56d">
+    <use href="#foglia" transform="translate(520 92) rotate(-150)"/><use href="#foglia" transform="translate(546 88) rotate(-112)"/><use href="#foglia" transform="translate(574 92) rotate(-38)"/>
+  </g>
+  <g fill="none" stroke="#2fa56d" stroke-width="3" stroke-linecap="round">
+    <path d="M518 96q-28 36-20 84t-8 64"/><path d="M580 96q26 30 18 72t6 46"/>
+  </g>
+  <g fill="#43c486">
+    <use href="#foglia" transform="translate(560 88) rotate(-72)"/><use href="#foglia" transform="translate(530 90) rotate(-128) scale(.9)"/>
+    <use href="#foglia" transform="translate(504 122) rotate(158) scale(.75)"/><use href="#foglia" transform="translate(498 146) rotate(22) scale(.75)"/><use href="#foglia" transform="translate(498 178) rotate(152) scale(.72)"/><use href="#foglia" transform="translate(497 206) rotate(30) scale(.68)"/><use href="#foglia" transform="translate(490 244) rotate(104) scale(.66)"/>
+    <use href="#foglia" transform="translate(594 120) rotate(14) scale(.75)"/><use href="#foglia" transform="translate(600 148) rotate(158) scale(.72)"/><use href="#foglia" transform="translate(599 176) rotate(26) scale(.68)"/><use href="#foglia" transform="translate(604 214) rotate(82) scale(.66)"/>
+  </g>
+  <path d="M508 88h80c2 34-14 56-40 56s-42-22-40-56z" fill="url(#vaso)"/>
+  <path d="M509 100q39 9 78 0" fill="none" stroke="#ff7d7d" stroke-width="5"/>
+
+  <!-- Tappeto e pantofole -->
+  <ellipse cx="322" cy="478" rx="232" ry="21" fill="#ff9d7a"/>
+  <ellipse cx="322" cy="476" rx="204" ry="15" fill="#ffb597"/>
+  <g id="pantofola"><path d="M274 474c-1-13 9-20 23-20 18 0 37 7 37 17 0 5-4 7-9 7h-44c-4 0-7-1-7-4z" fill="#2f4bff"/><path d="M277 463c4-7 12-9 20-9 4 0 8 0 11 1-5 4-8 9-8 15-9 1-18 0-25-2z" fill="#1c2fb8"/><circle cx="321" cy="461" r="6" fill="#fff"/></g>
+  <use href="#pantofola" x="66" y="4"/>
+
+  <!-- Scrivania -->
+  <path d="M92 398h18l-14 84h-12zM548 398h-18l14 84h12z" fill="#c96f38"/>
+  <rect x="38" y="382" width="564" height="20" rx="10" fill="url(#legno)"/>
+  <path d="M50 386h540" stroke="#ffc596" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Lampada -->
+  <g clip-path="url(#sopra)">
+    <path d="M-40 52h80l62 240h-210z" transform="translate(163 168) rotate(-30)" fill="url(#luce)"/>
+  </g>
+  <ellipse cx="104" cy="381" rx="40" ry="5" fill="#c96f38" opacity=".5"/>
+  <path d="M66 380c0-11 16-17 38-17s38 6 38 17z" fill="#2c2a48"/>
+  <path d="M76 372c6-4 16-5 26-5" fill="none" stroke="#6d6a96" stroke-width="3" stroke-linecap="round"/>
+  <path d="M104 364L78 262" stroke="#2c2a48" stroke-width="7" stroke-linecap="round"/>
+  <path d="M78 262l78-88" stroke="#2c2a48" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="78" cy="262" r="10" fill="#ffb02e"/><circle cx="78" cy="262" r="4" fill="#2c2a48"/>
+  <g transform="translate(163 168) rotate(-30)">
+    <circle cy="54" r="15" fill="#fff8dc"/>
+    <rect x="-11" y="-17" width="22" height="22" rx="7" fill="#2c2a48"/>
+    <path d="M-15 0h30C34 8 48 28 50 52q-50 12-100 0C-48 28-34 8-15 0z" fill="url(#cupola)"/>
+    <path d="M-28 18c-6 7-10 15-11 24" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Tazza -->
+  <path d="M211 350h-5a11 11 0 0 0 0 22h7" fill="none" stroke="#2f4bff" stroke-width="6"/>
+  <path d="M208 340h38v30a12 12 0 0 1-12 12h-14a12 12 0 0 1-12-12z" fill="#2f4bff"/>
+  <path d="M238 346v22" stroke="#8fa0ff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M219 330q-6-8 0-15t0-15M234 330q-6-8 0-15t0-15" fill="none" stroke="#b7b2dd" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Portatile -->
+  <rect x="268" y="244" width="194" height="130" rx="12" fill="#2c2a48"/>
+  <rect x="276" y="252" width="178" height="114" rx="5" fill="url(#schermo)"/>
+  <path d="M286 264h34" stroke="#2c2a48" stroke-width="6" stroke-linecap="round"/><path d="M420 264h24" stroke="#ffd43b" stroke-width="6" stroke-linecap="round"/>
+  <g font-family="Segoe UI, system-ui, sans-serif" font-size="17" font-weight="800" fill="#2c2a48">
+    <rect x="286" y="278" width="74" height="36" rx="8" fill="#ffd3e4"/><text x="293" y="295">€</text><path d="M309 289h26M294 304h44" stroke="#2c2a48" stroke-width="4" stroke-linecap="round"/>
+    <rect x="370" y="278" width="74" height="36" rx="8" fill="#c4f3dc"/><text x="377" y="295">€</text><path d="M393 289h34M378 304h36" stroke="#2c2a48" stroke-width="4" stroke-linecap="round"/>
+    <rect x="286" y="322" width="74" height="36" rx="8" fill="#fff0a6"/><text x="293" y="339">€</text><path d="M309 333h34M294 348h32" stroke="#2c2a48" stroke-width="4" stroke-linecap="round"/>
+    <rect x="370" y="322" width="74" height="36" rx="8" fill="#cfe4ff"/><text x="377" y="339">€</text><path d="M393 333h22M378 348h48" stroke="#2c2a48" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <path d="M250 372h230c0 7-4 11-11 11H261c-7 0-11-4-11-11z" fill="#d9dcef"/><path d="M342 372h46c0 4-3 5-6 5h-34c-3 0-6-1-6-5z" fill="#b4b8d6"/>
+
+  <!-- Gatto che dorme, con la coda che pende dalla scrivania -->
+  <path d="M584 374c18 4 20 20 14 36s0 30 14 28" fill="none" stroke="#2c2a48" stroke-width="13" stroke-linecap="round"/>
+  <path d="M494 383c-4-42 22-66 56-66 34 0 52 28 48 66z" fill="url(#pelo)"/>
+  <path d="M554 332q12 4 18 15M540 327q4 1 8 2M570 355q8 4 11 12" fill="none" stroke="#6d6a96" stroke-width="4" stroke-linecap="round"/>
+  <path d="M488 338l3-25 18 12h16l18-12 3 25c5 26-9 42-29 42s-34-16-29-42z" fill="#3a385a"/>
+  <path d="M494 322l10 7-9 6zM540 322l-10 7 9 6z" fill="#ff9db0"/>
+  <path d="M497 350q6 6 12 0M525 350q6 6 12 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M513 358h8l-4 4z" fill="#ff9db0"/><path d="M517 362q-4 5-8 2M517 362q4 5 8 2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M492 358l-14-3M492 363l-14 2M542 358l14-3M542 363l14 2" stroke="#fff" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/>
+  <ellipse cx="540" cy="380" rx="15" ry="7" fill="#fff"/><ellipse cx="506" cy="380" rx="13" ry="7" fill="#fff"/>
+</svg>

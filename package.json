@@ -1,0 +1,14 @@
+{
+  "name": "workline",
+  "version": "0.1.0",
+  "description": "Offerte di lavoro solo da remoto, aperte a chi vive in Italia",
+  "author": "Lucytek (https://github.com/Lucytek)",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/server.js",
+    "aggiorna": "node src/aggiorna.js",
+    "test": "node --test"
+  }
+}
