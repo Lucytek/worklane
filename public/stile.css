@@ -233,6 +233,25 @@ button { cursor: pointer; }
   font-weight: 700;
 }
 
+/* Compare quando arrivano offerte mentre si sta leggendo l'elenco */
+.novita {
+  position: fixed;
+  z-index: 6;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: .8rem 1.6rem;
+  border: 0;
+  border-radius: 99px;
+  background: var(--blu);
+  color: #fff;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 10px 30px #1c1b2e4d;
+}
+
+.etichette .nuova { background: var(--corallo); color: var(--testo); }
+
 /* Offerta aperta: prende il posto dell'elenco */
 
 .dettaglio { display: none; padding: 1rem var(--lato) 3rem; overflow-wrap: anywhere; }

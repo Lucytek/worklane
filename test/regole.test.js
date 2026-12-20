@@ -79,17 +79,29 @@ test("fonti: legge i dati dell'annuncio anche se un altro blocco è scritto male
   assert.equal(datiAnnuncio(pagina).title, 'Grafico');
 });
 
-test('fonti: Remotive non viene riletta prima di 5 ore', async () => {
+test('fonti: Remotive non viene riletta prima di 6 ore, anche se non aveva annunci', async () => {
   const letture = async (oreFa) => {
     const adesso = new Date();
-    const letto = { origine: 'remotive', azienda: 'A', titolo: 'T', paga: { min: 1 }, verificato: new Date(adesso - oreFa * 3_600_000) };
+    const fonti = [{ chiave: 'remotive', letta: new Date(adesso - oreFa * 3_600_000).toISOString() }];
     const indirizzi = [];
     const leggi = async (indirizzo) => { indirizzi.push(indirizzo); throw new Error('rete finta'); };
-    await raccogli({ aziende: [], rete: { json: leggi, testo: leggi }, precedenti: [letto], adesso });
+    await raccogli({ aziende: [], rete: { json: leggi, testo: leggi }, precedente: { annunci: [], fonti }, adesso });
     return indirizzi.filter((indirizzo) => indirizzo.includes('remotive')).length;
   };
-  assert.equal(await letture(3), 0);
+  assert.equal(await letture(5), 0);
   assert.equal(await letture(6), 1);
+});
+
+test('fonti: se una non risponde, i suoi annunci restano per un giorno', async () => {
+  const restano = async (oreFa) => {
+    const adesso = new Date();
+    const annuncio = { origine: 'remotive', azienda: 'A', titolo: 'T', verificato: new Date(adesso - oreFa * 3_600_000).toISOString() };
+    const spenta = async () => { throw new Error('rete finta'); };
+    const { annunci } = await raccogli({ aziende: [], rete: { json: spenta, testo: spenta }, precedente: { annunci: [annuncio], fonti: [] }, adesso });
+    return annunci.length;
+  };
+  assert.equal(await restano(23), 1);
+  assert.equal(await restano(25), 0);
 });
 
 test('classificazione', () => {

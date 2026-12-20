@@ -23,7 +23,7 @@ async function tuttiGliAnnunci(rete) {
 export const workable = {
   chiave: 'workable',
   nome: 'Workable',
-  oreMinime: 5, // sono una ventina di pagine: si leggono un aggiornamento sì e uno no
+  oreMinime: 3, // sono una ventina di pagine
   async leggi(rete) {
     const annunci = await tuttiGliAnnunci(rete);
     return annunci

@@ -41,7 +41,7 @@ function riquadroPaga(annuncio) {
     crea('span', { textContent: ` ${ogniQuanto(annuncio)}` }));
 }
 
-export function scheda(annuncio) {
+export function scheda(annuncio, nuova) {
   const etichette = [
     annuncio.categoria,
     annuncio.tipo,
@@ -53,7 +53,9 @@ export function scheda(annuncio) {
       riquadroPaga(annuncio),
       crea('h2', { textContent: annuncio.titolo }),
       crea('p', { className: 'azienda', textContent: annuncio.azienda }),
-      crea('p', { className: 'etichette' }, ...etichette.map((testo) => crea('span', { textContent: testo })))));
+      crea('p', { className: 'etichette' },
+        nuova ? crea('span', { className: 'nuova', textContent: 'Nuova' }) : null,
+        ...etichette.map((testo) => crea('span', { textContent: testo })))));
 }
 
 export function contenutoDettaglio(annuncio, descrizione, { salvato, alSalvataggio, alRitorno }) {

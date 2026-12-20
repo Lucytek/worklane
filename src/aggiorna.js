@@ -21,12 +21,11 @@ const rete = {
 };
 
 export async function aggiorna() {
-  const precedente = await leggiPrecedente();
   const risultato = await raccogli({
     aziende: await leggiConfig('aziende'),
     bacheche: await leggiConfig('bacheche'),
     escluse: await leggiConfig('escluse'),
-    precedenti: precedente?.annunci,
+    precedente: await leggiPrecedente(),
     rete,
   });
   await salva(risultato);

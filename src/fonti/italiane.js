@@ -13,6 +13,7 @@ const PAGINE_FREELANCEBOARD = 6;
 export const crebs = {
   chiave: 'crebs',
   nome: 'Crebs',
+  oreMinime: 3, // apre una pagina per ogni annuncio
   async leggi(rete) {
     const progetti = vociCrebs(await rete.testo(`${CREBS}/progetti-freelance/`)).map((v) => ({ ...v, commissione: true }));
     const posti = vociCrebs(await rete.testo(`${CREBS}/lavoro/`));
@@ -48,6 +49,7 @@ function vociCrebs(html) {
 export const portaleLavoro = {
   chiave: 'portalelavoro',
   nome: 'PortaleLavoro.org',
+  oreMinime: 3, // apre una pagina per ogni annuncio
   async leggi(rete) {
     const feed = [await rete.testo(`${PORTALE}/feed/`), await rete.testo(`${PORTALE}/tipo-lavoro/freelance/feed/`)];
     const pagine = feed.flatMap(vociRss)
@@ -83,6 +85,7 @@ function annuncioPortale({ pagina, dati }) {
 export const freelanceboard = {
   chiave: 'freelanceboard',
   nome: 'Freelanceboard',
+  oreMinime: 1,
   async leggi(rete) {
     const progetti = [];
     for (let pagina = 1; pagina <= PAGINE_FREELANCEBOARD; pagina++) {

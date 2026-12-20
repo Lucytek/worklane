@@ -2,7 +2,7 @@
 // Non tocca disco né rete direttamente: la rete arriva da fuori, così si può provare ovunque.
 
 import { fonteAzienda } from './fonti/aziende.js';
-import { daOvunque, himalayas, jobicy, remotive } from './fonti/raccolte.js';
+import { daOvunque, himalayas, himalayasRecenti, jobicy, remotive } from './fonti/raccolte.js';
 import { quattroGiorni } from './fonti/quattrogiorni.js';
 import { workable } from './fonti/workable.js';
 import { crebs, freelanceboard, portaleLavoro } from './fonti/italiane.js';
@@ -20,15 +20,15 @@ const ORE_DI_TOLLERANZA = 24;
 // Dei messaggi dei forum si mostra solo la prima parte: il resto si legge nella pagina dell'autore.
 const LUNGHEZZA_COMMISSIONE = 2000;
 
-export async function raccogli({ aziende, bacheche = [], escluse = [], rete, precedenti = [], adesso = new Date() }) {
+export async function raccogli({ aziende, bacheche = [], escluse = [], rete, precedente, adesso = new Date() }) {
   const nomiEsclusi = new Set(escluse.map((nome) => nome.toLowerCase()));
   const ammesso = (annuncio) => !nomiEsclusi.has(annuncio.azienda.toLowerCase());
   // Le aziende vengono prima: a parità di annuncio vince il contatto diretto.
   const fonti = [
     ...aziende.map(fonteAzienda), workable, hackerNews, portaleLavoro, crebs, freelanceboard,
-    ...bacheche.map(fonteBacheca), remotive, jobicy, daOvunque, quattroGiorni, himalayas,
+    ...bacheche.map(fonteBacheca), remotive, jobicy, daOvunque, quattroGiorni, himalayas, himalayasRecenti,
   ];
-  const esiti = await aGruppi(fonti, FONTI_INSIEME, (fonte) => leggiFonte(fonte, rete, precedenti, adesso));
+  const esiti = await aGruppi(fonti, FONTI_INSIEME, (fonte) => leggiFonte(fonte, rete, precedente ?? { annunci: [], fonti: [] }, adesso));
   return {
     aggiornato: adesso.toISOString(),
     annunci: senzaDoppioni(esiti.flatMap((e) => e.annunci).filter(ammesso)),
@@ -36,29 +36,32 @@ export async function raccogli({ aziende, bacheche = [], escluse = [], rete, pre
   };
 }
 
-async function leggiFonte(fonte, rete, precedenti, adesso) {
+async function leggiFonte(fonte, rete, precedente, adesso) {
   const base = { chiave: fonte.chiave, nome: fonte.nome };
-  // Alcune fonti chiedono di non essere lette troppo spesso.
-  const giaLetti = ancoraRecenti(precedenti, fonte, adesso, fonte.oreMinime ?? 0);
-  if (giaLetti.length) return { ...base, annunci: giaLetti, scartati: {} };
+  const giaLetti = precedente.annunci.filter((a) => a.origine === fonte.chiave);
+  const ultima = precedente.fonti.find((f) => f.chiave === fonte.chiave);
+  // Ogni fonte dice ogni quanto si può leggere: prima di allora si tengono gli annunci che ci sono già.
+  if (ultima?.letta && oreTra(ultima.letta, adesso) < (fonte.oreMinime ?? 0)) return { ...ultima, annunci: giaLetti };
   try {
     const grezzi = await fonte.leggi(rete);
     const esiti = grezzi.map((grezzo) => valuta(grezzo, fonte, adesso));
     return {
       ...base,
+      letta: adesso.toISOString(),
       annunci: esiti.filter((e) => e.annuncio).map((e) => e.annuncio),
       scartati: conta(esiti.filter((e) => e.scarto).map((e) => e.scarto)),
     };
   } catch (errore) {
-    return { ...base, errore: errore.message, annunci: ancoraRecenti(precedenti, fonte, adesso, ORE_DI_TOLLERANZA), scartati: {} };
+    return { ...base, errore: errore.message, annunci: ancoraRecenti(giaLetti, adesso), scartati: {} };
   }
 }
 
 // Se una fonte non risponde si tengono i suoi annunci per un giorno, poi spariscono.
-function ancoraRecenti(precedenti, fonte, adesso, ore) {
-  const limite = adesso.getTime() - ore * 3_600_000;
-  return precedenti.filter((a) => a.origine === fonte.chiave && new Date(a.verificato).getTime() > limite);
+function ancoraRecenti(annunci, adesso) {
+  return annunci.filter((a) => oreTra(a.verificato, adesso) < ORE_DI_TOLLERANZA);
 }
+
+const oreTra = (data, adesso) => (adesso - new Date(data)) / 3_600_000;
 
 function valuta(grezzo, fonte, adesso) {
   const titolo = decodificaEntita(grezzo.titolo ?? '').trim();
@@ -82,7 +85,7 @@ function valuta(grezzo, fonte, adesso) {
   if (!paga) return { scarto: 'paga non indicata' };
   return {
     annuncio: {
-      id: impronta(`${fonte.chiave}|${grezzo.pagina}`),
+      id: impronta(`${fonte.famiglia ?? fonte.chiave}|${grezzo.pagina}`),
       origine: fonte.chiave,
       genere: commissione ? 'commissione' : 'posto',
       titolo,

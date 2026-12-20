@@ -2,6 +2,7 @@
 
 import { applica, ciSonoFiltri, leggiDaIndirizzo, leggiDalModulo, scriviNellIndirizzo } from './filtri.js';
 import { aggiornaMenu, aggiungiVoci, creaMenu } from './menu.js';
+import { leggiJson, leggiRaccolta, seguiNovita } from './novita.js';
 import { contenutoDettaglio, crea, dataEOra, scheda } from './pagina.js';
 import { alterna, salvati } from './salvati.js';
 
@@ -12,16 +13,13 @@ const modulo = perId('filtri');
 const dettaglio = perId('dettaglio');
 
 let annunci = [];
+let aggiornato = null;
+let inAttesa = null; // raccolta arrivata mentre si stava leggendo
+const nuove = new Set(); // offerte arrivate da quando la pagina è aperta
 let visibili = PER_VOLTA;
 let posizioneElenco = 0;
 
 const idAperto = () => location.hash.slice(1);
-
-async function leggiJson(indirizzo) {
-  const risposta = await fetch(indirizzo);
-  if (!risposta.ok) throw new Error(`risposta ${risposta.status}`);
-  return risposta.json();
-}
 
 // In ordine alfabetico, con "Altro" in fondo.
 function riempiMenu(campo) {
@@ -31,13 +29,16 @@ function riempiMenu(campo) {
 
 function mostraElenco() {
   const filtri = leggiDalModulo(modulo);
-  const trovati = applica(annunci, filtri, salvati);
+  const scelti = applica(annunci, filtri, salvati);
+  const trovati = filtri.ordine ? scelti : nuovePrima(scelti);
   aggiornaMenu(filtri);
-  perId('elenco').replaceChildren(...trovati.slice(0, visibili).map(scheda));
+  perId('elenco').replaceChildren(...trovati.slice(0, visibili).map((annuncio) => scheda(annuncio, nuove.has(annuncio.id))));
   perId('conteggio').textContent = testoConteggio(trovati.length);
   perId('azzera').hidden = !ciSonoFiltri(filtri);
   perId('altri').hidden = trovati.length <= visibili;
 }
+
+const nuovePrima = (elenco) => [...elenco.filter((a) => nuove.has(a.id)), ...elenco.filter((a) => !nuove.has(a.id))];
 
 function testoConteggio(numero) {
   if (numero === 0) return 'Nessuna offerta con questi filtri';
@@ -107,30 +108,68 @@ function collegaEventi() {
   addEventListener('popstate', mostraDettaglio);
   perId('azzera').addEventListener('click', () => { modulo.reset(); alCambioFiltri(); });
   perId('altri').addEventListener('click', () => { visibili += PER_VOLTA; mostraElenco(); });
+  perId('novita').addEventListener('click', mostraNovita);
   perId('apri-filtri').addEventListener('click', (evento) => {
     const aperte = perId('scelte').classList.toggle('aperte');
     evento.currentTarget.setAttribute('aria-expanded', String(aperte));
   });
 }
 
+function usaRaccolta(raccolta) {
+  for (const annuncio of sconosciuti(raccolta)) nuove.add(annuncio.id);
+  ({ annunci, aggiornato } = raccolta);
+  inAttesa = null;
+  perId('novita').hidden = true;
+  perId('aggiornato').textContent = `Aggiornato il ${dataEOra(aggiornato)}`;
+  riempiMenu('categoria');
+  riempiMenu('tipo');
+}
+
+// Alla prima lettura non c'è niente con cui confrontare: nessuna offerta è "nuova".
+function sconosciuti(raccolta) {
+  const noti = new Set(annunci.map((a) => a.id));
+  return noti.size ? raccolta.annunci.filter((a) => !noti.has(a.id)) : [];
+}
+
+// L'elenco non deve muoversi sotto gli occhi di chi legge: in quel caso compare un pulsante.
+function alleNovita(raccolta) {
+  if (!annunci.length) return mostraTutto(raccolta);
+  const staLeggendo = idAperto() || scrollY > 200 || document.querySelector('.menu[open]');
+  if (staLeggendo) return tieniInAttesa(raccolta);
+  usaRaccolta(raccolta);
+  mostraElenco();
+}
+
+function tieniInAttesa(raccolta) {
+  const quante = sconosciuti(raccolta).length;
+  inAttesa = raccolta;
+  perId('novita').textContent = quante === 1 ? 'Mostra 1 offerta nuova' : `Mostra ${quante} offerte nuove`;
+  perId('novita').hidden = quante === 0;
+}
+
+function mostraNovita() {
+  usaRaccolta(inAttesa);
+  visibili = PER_VOLTA;
+  mostraElenco();
+  perId('conteggio').scrollIntoView({ block: 'center' });
+}
+
+function mostraTutto(raccolta) {
+  usaRaccolta(raccolta);
+  leggiDaIndirizzo(modulo);
+  mostraElenco();
+  mostraDettaglio();
+}
+
 async function avvia() {
   creaMenu(perId('scelte'));
   collegaEventi();
   try {
-    const dati = await leggiJson('/dati/annunci.json');
-    // Gli annunci di una versione precedente, senza paga, restano fuori finché non arriva la nuova raccolta.
-    annunci = dati.annunci.filter((annuncio) => annuncio.paga?.min);
-    if (!annunci.length) throw new Error('raccolta non pronta');
-    perId('aggiornato').textContent = `Aggiornato il ${dataEOra(dati.aggiornato)}`;
+    mostraTutto(await leggiRaccolta());
   } catch {
-    perId('conteggio').textContent = 'Sto raccogliendo le offerte. Riprova tra qualche minuto.';
-    return;
+    perId('conteggio').textContent = 'Sto raccogliendo le offerte: compariranno qui da sole tra qualche minuto.';
   }
-  riempiMenu('categoria');
-  riempiMenu('tipo');
-  leggiDaIndirizzo(modulo);
-  mostraElenco();
-  mostraDettaglio();
+  seguiNovita(() => (inAttesa ? inAttesa.aggiornato : aggiornato), alleNovita);
 }
 
 avvia();

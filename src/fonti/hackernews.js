@@ -13,6 +13,7 @@ const NON_REMOTO = /hybrid|on-?site|in[- ]office|in[- ]person/i;
 export const hackerNews = {
   chiave: 'hackernews',
   nome: 'Hacker News, Who is hiring',
+  oreMinime: 1,
   async leggi(rete) {
     const discussioni = await rete.json(`${ARCHIVIO}/search_by_date?tags=story,author_whoishiring&hitsPerPage=6`);
     const ultima = discussioni.hits.find((d) => /who is hiring/i.test(d.title));

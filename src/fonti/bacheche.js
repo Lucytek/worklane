@@ -62,6 +62,7 @@ export function fonteBacheca(bacheca) {
     chiave: `bacheca:${bacheca.sito}`,
     nome: bacheca.nome,
     commissioni: true,
+    oreMinime: 1,
     async leggi(rete) {
       const richieste = await LETTORI[bacheca.sistema](bacheca, rete);
       return richieste.map((richiesta) => completa(richiesta, bacheca));

@@ -24,7 +24,16 @@ export async function leggiPrecedente() {
   // Dati di una versione precedente, senza la paga divisa in cifre: si riparte da una raccolta nuova.
   if (!elenco.annunci.every((annuncio) => annuncio.paga?.min)) return null;
   const annunci = await Promise.all(elenco.annunci.map(aggiungiDescrizione));
-  return { ...elenco, annunci: annunci.filter(Boolean) };
+  return { annunci: annunci.filter(Boolean), aggiornato: elenco.aggiornato, fonti: await leggiFonti() };
+}
+
+// Serve a sapere quando è stata letta ogni fonte.
+async function leggiFonti() {
+  try {
+    return JSON.parse(await readFile(path.join(CARTELLA_DATI, 'fonti.json'), 'utf8')).fonti;
+  } catch {
+    return [];
+  }
 }
 
 async function aggiungiDescrizione(annuncio) {

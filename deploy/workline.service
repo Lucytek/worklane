@@ -8,7 +8,7 @@ WorkingDirectory=/opt/workline
 # Se "which node" mostra un altro percorso, va scritto qui.
 ExecStart=/usr/bin/node src/server.js
 Environment=PORT=3000
-Environment=ORE_AGGIORNAMENTO=3
+Environment=MINUTI_AGGIORNAMENTO=30
 User=workline
 Restart=on-failure
 RestartSec=10

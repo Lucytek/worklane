@@ -39,6 +39,7 @@ function rigaInHtml(riga) {
 export const quattroGiorni = {
   chiave: '4dayweek',
   nome: '4dayweek.io',
+  oreMinime: 3, // il sito cambia poche volte al giorno
   async leggi(rete) {
     const annunci = [...await annunciConPaga(rete, 'Italy'), ...await annunciConPaga(rete, 'Europe')];
     const unici = new Map(annunci.map((a) => [a.id, a]));

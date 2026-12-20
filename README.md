@@ -2,7 +2,7 @@
 
 Posti di lavoro e commissioni ("mi serve qualcuno che faccia questo") **solo da remoto e solo con il compenso scritto**, per chi vive in Italia. Si apre il sito, si legge quanto pagano, cosa c'è da fare e come candidarsi. Nessuna registrazione, nessun pagamento.
 
-Gli annunci si aggiornano da soli ogni 3 ore. Il progetto usa solo Node.js 20 o successivo, senza altre dipendenze.
+Le offerte nuove vengono cercate ogni 30 minuti, e la pagina aperta le mostra da sola senza doverla ricaricare. Il progetto usa solo Node.js 20 o successivo, senza altre dipendenze.
 
 ## Provarlo
 
@@ -30,7 +30,7 @@ sudo cp /opt/workline/deploy/workline.service /etc/systemd/system/
 sudo systemctl enable --now workline
 ```
 
-`journalctl -u workline` mostra gli aggiornamenti e le fonti che non hanno risposto. Porta e frequenza si cambiano in `workline.service`. Se `which node` non risponde `/usr/bin/node`, va corretto anche il percorso; un Node installato nella cartella personale (per esempio con nvm) non è visibile al servizio.
+`journalctl -u workline` mostra gli aggiornamenti e le fonti che non hanno risposto. Porta e minuti tra un aggiornamento e l'altro (`MINUTI_AGGIORNAMENTO`) si cambiano in `workline.service`. Se `which node` non risponde `/usr/bin/node`, va corretto anche il percorso; un Node installato nella cartella personale (per esempio con nvm) non è visibile al servizio.
 
 ### Aggiornarlo
 
@@ -40,7 +40,7 @@ Con una copia del repository nella cartella personale (`git clone https://github
 bash ~/workline/deploy/aggiorna-sito.sh
 ```
 
-Se una prova fallisce si ferma senza toccare il sito. Gli annunci già raccolti restano; le fonti nuove compaiono al primo aggiornamento, entro 3 ore. Le modifiche a `config` vanno fatte nel repository: quelle fatte a mano in `/opt/workline` verrebbero sovrascritte.
+Se una prova fallisce si ferma senza toccare il sito. Gli annunci già raccolti restano; le fonti nuove compaiono al primo aggiornamento, entro 30 minuti. Le modifiche a `config` vanno fatte nel repository: quelle fatte a mano in `/opt/workline` verrebbero sovrascritte.
 
 Per aprirlo a internet serve un dominio e un proxy con HTTPS (per esempio Caddy) davanti alla porta 3000.
 
@@ -56,7 +56,7 @@ Per aprirlo a internet serve un dominio e un proxy con HTTPS (per esempio Caddy)
 | Real Work From Anywhere | Dalla pagina originale dell'annuncio |
 | Remotive, Jobicy, 4dayweek.io e Himalayas | Può servire un account gratuito, il sito lo segnala |
 
-LinkedIn e Indeed vietano la copia automatica degli annunci, quindi non sono tra le fonti. Remotive chiede di non essere letto più di 4 volte al giorno, e il programma lo rispetta da solo (`oreMinime` in `src/fonti/raccolte.js`). Remotive, Jobicy, 4dayweek.io e Himalayas chiedono di essere citati con un collegamento all'annuncio originale: non va tolto, e i loro annunci non vanno passati ad altri portali.
+LinkedIn e Indeed vietano la copia automatica degli annunci, quindi non sono tra le fonti. Remotive chiede di non essere letto più di 4 volte al giorno, e il programma lo rispetta da solo (`oreMinime`, presente in ogni fonte che non va letta a ogni aggiornamento). Remotive, Jobicy, 4dayweek.io e Himalayas chiedono di essere citati con un collegamento all'annuncio originale: non va tolto, e i loro annunci non vanno passati ad altri portali.
 
 Tutte le fonti sono gratuite e si leggono senza chiavi né registrazioni. Per Himalayas, le ricerche che fanno emergere gli annunci in italiano sono in `src/fonti/raccolte.js` (`RICERCHE_ITALIANE`).
 
@@ -106,7 +106,7 @@ Sono controlli automatici sul testo: riducono gli errori ma non garantiscono ogn
 | `src/fonti/` | Un lettore per ogni tipo di fonte |
 | `src/regole/` | Luogo, qualità, commissioni, categorie e paga |
 | `public/index.html`, `public/stile.css` | Pagina e aspetto del sito |
-| `public/js/` | Elenco, dettaglio, menu dei filtri e offerte salvate |
+| `public/js/` | Elenco, dettaglio, menu dei filtri, offerte salvate e arrivo delle novità (`novita.js`) |
 | `public/casa.svg` | Disegno in apertura |
 | `test/` | Prove delle regole |
 | `deploy/workline.service` | Servizio per Linux |

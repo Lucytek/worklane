@@ -46,9 +46,11 @@ export function creaMenu(contenitore) {
   });
 }
 
-/** Aggiunge le voci che dipendono dagli annunci raccolti. */
+/** Aggiunge le voci che dipendono dagli annunci raccolti, se non ci sono già. */
 export function aggiungiVoci(campo, valori) {
-  menuDi(campo).querySelector('.voci').append(...valori.map((valore) => voce(campo, valore, valore)));
+  const voci = menuDi(campo).querySelector('.voci');
+  const presenti = new Set([...voci.querySelectorAll('input')].map((scelta) => scelta.value));
+  voci.append(...valori.filter((valore) => !presenti.has(valore)).map((valore) => voce(campo, valore, valore)));
 }
 
 /** Scrive sui pulsanti la scelta fatta. */

@@ -5,6 +5,7 @@ import { pagaDaCifre } from '../regole/paga.js';
 import { campiXml, vociRss } from './xml.js';
 
 const PAGINE_HIMALAYAS = 110; // limite di sicurezza: di solito gli annunci con la paga finiscono prima
+const PAGINE_RECENTI = 4; // coprono circa un giorno di nuovi annunci
 const ERRORI_TOLLERATI = 4;
 // Ricerche mirate per far emergere gli annunci in italiano, con quante pagine leggere per ognuna.
 const RICERCHE_ITALIANE = {
@@ -22,6 +23,7 @@ function ancoraValido(pubblicato, scadenza) {
 export const jobicy = {
   chiave: 'jobicy',
   nome: 'Jobicy',
+  oreMinime: 1,
   async leggi(rete) {
     const { jobs } = await rete.json('https://jobicy.com/api/v2/remote-jobs?count=100&geo=italy');
     return jobs.filter((a) => ancoraValido(a.pubDate, a.expiryDate)).map((a) => ({
@@ -42,7 +44,7 @@ export const jobicy = {
 export const remotive = {
   chiave: 'remotive',
   nome: 'Remotive',
-  oreMinime: 5, // Remotive chiede di non leggere più di 4 volte al giorno
+  oreMinime: 6, // Remotive chiede di non leggere più di 4 volte al giorno
   async leggi(rete) {
     const { jobs } = await rete.json('https://remotive.com/api/remote-jobs');
     return jobs.filter((a) => ancoraValido(a.publication_date)).map((a) => ({
@@ -64,6 +66,7 @@ export const remotive = {
 export const daOvunque = {
   chiave: 'daovunque',
   nome: 'Real Work From Anywhere',
+  oreMinime: 1,
   async leggi(rete) {
     const voci = vociRss(await rete.testo('https://www.realworkfromanywhere.com/rss.xml'));
     return voci.map(annuncioDaOvunque).filter((a) => ancoraValido(a.pubblicato));
@@ -121,28 +124,40 @@ async function annunciConPaga(rete) {
 export const himalayas = {
   chiave: 'himalayas',
   nome: 'Himalayas',
-  oreMinime: 5, // sono un centinaio di pagine: si leggono un aggiornamento sì e uno no
+  oreMinime: 6, // sono più di cento pagine: nel frattempo ci pensa himalayasRecenti
   async leggi(rete) {
     const annunci = await annunciConPaga(rete);
     for (const [parole, pagine] of Object.entries(RICERCHE_ITALIANE)) {
       annunci.push(...await cercaHimalayas(rete, { q: parole, exclude_worldwide: true }, pagine));
     }
-    const unici = new Map(annunci.map((a) => [a.applicationLink, a]));
-    return [...unici.values()]
-      // Le date di Himalayas sono in secondi.
-      .filter((a) => ancoraValido(a.pubDate * 1000, a.expiryDate && a.expiryDate * 1000))
-      .map((a) => ({
-        titolo: a.title,
-        azienda: a.companyName,
-        // Nessuna restrizione significa aperto a tutto il mondo.
-        luoghi: a.locationRestrictions?.length ? a.locationRestrictions : ['Worldwide'],
-        tipo: a.employmentType,
-        html: a.description,
-        paga: pagaDaCifre({ min: a.minSalary, max: a.maxSalary, valuta: a.currency, periodo: a.salaryPeriod }),
-        pubblicato: a.pubDate * 1000,
-        pagina: a.applicationLink,
-        candidatura: a.applicationLink,
-        contatto: 'account',
-      }));
+    return annunciHimalayas(annunci);
   },
 };
+
+/** Solo le ultime offerte, lette a ogni aggiornamento: così le novità compaiono presto. */
+export const himalayasRecenti = {
+  chiave: 'himalayas-recenti',
+  famiglia: 'himalayas', // stesso codice per lo stesso annuncio, così i salvati restano validi
+  nome: 'Himalayas',
+  leggi: async (rete) => annunciHimalayas(await cercaHimalayas(rete, { sort: 'recent' }, PAGINE_RECENTI)),
+};
+
+function annunciHimalayas(annunci) {
+  const unici = new Map(annunci.map((a) => [a.applicationLink, a]));
+  return [...unici.values()]
+    // Le date di Himalayas sono in secondi.
+    .filter((a) => ancoraValido(a.pubDate * 1000, a.expiryDate && a.expiryDate * 1000))
+    .map((a) => ({
+      titolo: a.title,
+      azienda: a.companyName,
+      // Nessuna restrizione significa aperto a tutto il mondo.
+      luoghi: a.locationRestrictions?.length ? a.locationRestrictions : ['Worldwide'],
+      tipo: a.employmentType,
+      html: a.description,
+      paga: pagaDaCifre({ min: a.minSalary, max: a.maxSalary, valuta: a.currency, periodo: a.salaryPeriod }),
+      pubblicato: a.pubDate * 1000,
+      pagina: a.applicationLink,
+      candidatura: a.applicationLink,
+      contatto: 'account',
+    }));
+}

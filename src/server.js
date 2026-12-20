@@ -4,13 +4,14 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { setTimeout as attesa } from 'node:timers/promises';
 import { promisify } from 'node:util';
 import { gzip } from 'node:zlib';
 import { aggiorna } from './aggiorna.js';
 import { CARTELLA_DATI, leggiPrecedente } from './archivio.js';
 
 const PORTA = Number(process.env.PORT ?? 3000);
-const ORE_TRA_AGGIORNAMENTI = Number(process.env.ORE_AGGIORNAMENTO ?? 3);
+const INTERVALLO = Number(process.env.MINUTI_AGGIORNAMENTO ?? 30) * 60_000;
 const CARTELLA_SITO = fileURLToPath(new URL('../public', import.meta.url));
 const comprimi = promisify(gzip);
 
@@ -67,16 +68,18 @@ async function aggiornaSenzaFermarsi() {
   }
 }
 
-async function pianificaAggiornamenti() {
-  const intervallo = ORE_TRA_AGGIORNAMENTI * 3_600_000;
+async function tieniAggiornato() {
   const precedente = await leggiPrecedente();
   const eta = precedente ? Date.now() - new Date(precedente.aggiornato).getTime() : Infinity;
-  // Dopo un riavvio non si riscarica tutto se i dati sono ancora freschi.
-  if (eta >= intervallo) await aggiornaSenzaFermarsi();
-  setInterval(aggiornaSenzaFermarsi, intervallo);
+  // Dopo un riavvio non si rilegge tutto se i dati sono ancora freschi.
+  if (eta < INTERVALLO) await attesa(INTERVALLO - eta);
+  for (;;) {
+    await aggiornaSenzaFermarsi();
+    await attesa(INTERVALLO);
+  }
 }
 
 createServer(rispondi).listen(PORTA, () => {
   console.log(`Workline attivo sulla porta ${PORTA}`);
-  pianificaAggiornamenti();
+  tieniAggiornato();
 });
