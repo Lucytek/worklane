@@ -287,6 +287,12 @@ button { cursor: pointer; }
 .fatti dd { margin: 0 0 .8rem; font-weight: 600; }
 .nota { margin: 1.2rem 0 0; padding: 1rem 1.2rem; border-radius: 20px; background: var(--giallo); }
 
+.informazioni { width: 100%; padding: 1rem var(--lato) 3rem; }
+.informazioni.descrizione { max-width: none; }
+.informazioni > * { max-width: 68ch; }
+.informazioni h1 { margin: 1rem 0; font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; line-height: 1.08; letter-spacing: -.03em; }
+.informazioni h2 { margin-top: 2rem; }
+
 .piede { padding: 1.4rem var(--lato); color: var(--tenue); }
 
 @media (max-width: 860px) {

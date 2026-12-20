@@ -116,6 +116,7 @@ test/      prove delle regole di selezione
 | `src/testo.js` | Trasforma gli annunci in testo semplice |
 | `src/fonti/` | Un lettore per ogni tipo di fonte |
 | `src/regole/` | Luogo, qualità, commissioni, categorie e paga |
+| `public/informazioni.html` | Chi gestisce il sito, rimozioni e privacy |
 | `public/js/app.js` | Collega dati, filtri e pagina |
 | `public/js/filtri.js`, `menu.js` | Ricerca, ordinamento e menu dei filtri |
 | `public/js/pagina.js`, `paga.js` | Schede, offerta aperta e cifre |
