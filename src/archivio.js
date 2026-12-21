@@ -55,11 +55,28 @@ export async function salva(risultato) {
 }
 
 // Si scrive a parte e poi si rinomina, così chi visita il sito non legge mai un file a metà.
-async function scrivi(nome, contenuto) {
+async function scrivi(nome, contenuto, opzioni) {
   const destinazione = path.join(CARTELLA_DATI, nome);
-  await writeFile(`${destinazione}.nuovo`, JSON.stringify(contenuto));
+  await writeFile(`${destinazione}.nuovo`, JSON.stringify(contenuto), opzioni);
   await rename(`${destinazione}.nuovo`, destinazione);
 }
+
+/** Iscrizioni e chiavi degli avvisi. È un file privato: il server non lo pubblica mai. */
+export const archivioAvvisi = {
+  async leggi() {
+    try {
+      return JSON.parse(await readFile(path.join(CARTELLA_DATI, 'avvisi.json'), 'utf8'));
+    } catch (errore) {
+      if (errore.code === 'ENOENT') return null;
+      // Un file illeggibile non va sostituito: con chiavi nuove le iscrizioni andrebbero perse.
+      throw errore;
+    }
+  },
+  async scrivi(stato) {
+    await mkdir(CARTELLA_DATI, { recursive: true });
+    await scrivi('avvisi.json', stato, { mode: 0o600 });
+  },
+};
 
 async function togliVecchi(attuali) {
   const cartella = path.join(CARTELLA_DATI, 'testi');

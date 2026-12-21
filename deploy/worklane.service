@@ -1,20 +1,20 @@
 [Unit]
-Description=Workline, offerte di lavoro solo da remoto
+Description=Worklane, offerte di lavoro solo da remoto
 After=network-online.target
 Wants=network-online.target
 
 [Service]
-WorkingDirectory=/opt/workline
+WorkingDirectory=/opt/worklane
 # Se "which node" mostra un altro percorso, va scritto qui.
 ExecStart=/usr/bin/node src/server.js
 Environment=PORT=3000
 Environment=MINUTI_AGGIORNAMENTO=30
-User=workline
+User=worklane
 Restart=on-failure
 RestartSec=10
 NoNewPrivileges=true
 ProtectSystem=strict
-ReadWritePaths=/opt/workline/dati
+ReadWritePaths=/opt/worklane/dati
 ProtectHome=true
 
 [Install]

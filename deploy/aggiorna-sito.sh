@@ -4,8 +4,8 @@
 
 set -euo pipefail
 
-SITO=/opt/workline
-SERVIZIO=workline
+SITO=/opt/worklane
+SERVIZIO=worklane
 CARTELLE=(config deploy public src)
 FILE=(LICENSE README.md package.json)
 

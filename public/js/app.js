@@ -1,13 +1,15 @@
 // Collega dati, filtri e pagina.
 
-import { applica, ciSonoFiltri, leggiDaIndirizzo, leggiDalModulo, scriviNellIndirizzo } from './filtri.js';
+import { creaAvvisi } from './avvisi.js';
+import { applica, ciSonoFiltri, leggiDaIndirizzo, leggiDalModulo, scriviNellIndirizzo, ultime } from './filtri.js';
 import { aggiornaMenu, aggiungiVoci, creaMenu } from './menu.js';
 import { leggiJson, leggiRaccolta, seguiNovita } from './novita.js';
 import { contenutoDettaglio, crea, dataEOra, scheda } from './pagina.js';
 import { alterna, salvati } from './salvati.js';
+import { creaVicinanza, quantoDista } from './vicinanza.js';
 
 const PER_VOLTA = 30;
-const TITOLO = 'Workline: il lavoro viene a casa tua';
+const TITOLO = 'Worklane: il lavoro viene a casa tua';
 const perId = (id) => document.getElementById(id);
 const modulo = perId('filtri');
 const dettaglio = perId('dettaglio');
@@ -22,20 +24,30 @@ let posizioneElenco = 0;
 const idAperto = () => location.hash.slice(1);
 
 // In ordine alfabetico, con "Altro" in fondo.
-function riempiMenu(campo) {
-  const valori = [...new Set(annunci.map((a) => a[campo]).filter(Boolean))].sort((a, b) => (a === 'Altro') - (b === 'Altro') || a.localeCompare(b, 'it'));
-  aggiungiVoci(campo, valori);
+function valoriDi(campo) {
+  return [...new Set(annunci.map((a) => a[campo]).filter(Boolean))].sort((a, b) => (a === 'Altro') - (b === 'Altro') || a.localeCompare(b, 'it'));
 }
 
 function mostraElenco() {
   const filtri = leggiDalModulo(modulo);
-  const scelti = applica(annunci, filtri, salvati);
+  const scelti = applica(annunci, filtri, salvati, quantoDista);
+  const vicini = filtri.ordine === 'vicino';
   const trovati = filtri.ordine ? scelti : nuovePrima(scelti);
   aggiornaMenu(filtri);
-  perId('elenco').replaceChildren(...trovati.slice(0, visibili).map((annuncio) => scheda(annuncio, nuove.has(annuncio.id))));
+  mostraUltime(filtri);
+  perId('vicinanza').hidden = !vicini;
+  perId('elenco').replaceChildren(...trovati.slice(0, visibili).map((annuncio) => (
+    scheda(annuncio, { nuova: nuove.has(annuncio.id), km: vicini ? quantoDista(annuncio) : null }))));
   perId('conteggio').textContent = testoConteggio(trovati.length);
   perId('azzera').hidden = !ciSonoFiltri(filtri);
   perId('altri').hidden = trovati.length <= visibili;
+}
+
+// Chi sta già cercando qualcosa vede solo i risultati.
+function mostraUltime(filtri) {
+  const nascoste = !annunci.length || ciSonoFiltri(filtri) || Boolean(filtri.ordine);
+  perId('recenti').hidden = nascoste;
+  if (!nascoste) perId('ultime').replaceChildren(...ultime(annunci).map((a) => scheda(a, { nuova: nuove.has(a.id) })));
 }
 
 const nuovePrima = (elenco) => [...elenco.filter((a) => nuove.has(a.id)), ...elenco.filter((a) => !nuove.has(a.id))];
@@ -109,6 +121,11 @@ function collegaEventi() {
   perId('azzera').addEventListener('click', () => { modulo.reset(); alCambioFiltri(); });
   perId('altri').addEventListener('click', () => { visibili += PER_VOLTA; mostraElenco(); });
   perId('novita').addEventListener('click', mostraNovita);
+  perId('tutte-recenti').addEventListener('click', () => {
+    modulo.elements.ordine.value = 'data';
+    alCambioFiltri();
+    scrollTo(0, 0);
+  });
   perId('apri-filtri').addEventListener('click', (evento) => {
     const aperte = perId('scelte').classList.toggle('aperte');
     evento.currentTarget.setAttribute('aria-expanded', String(aperte));
@@ -121,8 +138,8 @@ function usaRaccolta(raccolta) {
   inAttesa = null;
   perId('novita').hidden = true;
   perId('aggiornato').textContent = `Aggiornato il ${dataEOra(aggiornato)}`;
-  riempiMenu('categoria');
-  riempiMenu('tipo');
+  aggiungiVoci('categoria', valoriDi('categoria'));
+  aggiungiVoci('tipo', valoriDi('tipo'));
 }
 
 // Alla prima lettura non c'è niente con cui confrontare: nessuna offerta è "nuova".
@@ -163,6 +180,8 @@ function mostraTutto(raccolta) {
 
 async function avvia() {
   creaMenu(perId('scelte'));
+  creaVicinanza(perId('vicinanza'), mostraElenco);
+  creaAvvisi(perId('avvisami'), perId('avvisi'), () => valoriDi('categoria'));
   collegaEventi();
   try {
     mostraTutto(await leggiRaccolta());

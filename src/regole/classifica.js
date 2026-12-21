@@ -33,6 +33,8 @@ const PAROLE_COMUNI = {
   es: /\b(el|los|las|y|para|con|una|del|que|en|tu|por)\b/gi,
 };
 
+export const NOMI_CATEGORIE = [...new Set(CATEGORIE.map(([nome]) => nome)), 'Altro'];
+
 function prima(elenco, testo) {
   return elenco.find(([, forma]) => forma.test(testo))?.[0] ?? null;
 }

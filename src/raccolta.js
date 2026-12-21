@@ -9,6 +9,7 @@ import { crebs, freelanceboard, portaleLavoro } from './fonti/italiane.js';
 import { hackerNews } from './fonti/hackernews.js';
 import { fonteBacheca } from './fonti/bacheche.js';
 import { areaDiLavoro } from './regole/luogo.js';
+import { cittaCitata } from './regole/citta.js';
 import { motivoEsclusione, prevedeIncontri } from './regole/qualita.js';
 import { categoria, lingua, tipoDiRapporto } from './regole/classifica.js';
 import { eTempoPieno, motivoNonCommissione, tipoDiCommissione } from './regole/commissioni.js';
@@ -92,6 +93,7 @@ function valuta(grezzo, fonte, adesso) {
       azienda: decodificaEntita(grezzo.azienda).trim(),
       area,
       luoghi: luoghiLeggibili(luoghi),
+      citta: cittaCitata(titolo, luoghi.join(', '), descrizione),
       tipo: commissione ? tipoDiCommissione(titolo, descrizione) : tipoDiRapporto(grezzo.tipo, titolo),
       categoria: categoria(titolo),
       lingua: codiceLingua,

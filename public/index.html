@@ -6,15 +6,19 @@
   <meta name="description" content="Lavori e commissioni da fare da casa, aperti a chi vive in Italia. Soltanto offerte chiare: cosa fare, quanto pagano, come candidarsi.">
   <meta name="author" content="Lucytek">
   <meta name="theme-color" content="#ffd43b">
-  <title>Workline: il lavoro viene a casa tua</title>
+  <title>Worklane: il lavoro viene a casa tua</title>
   <link rel="icon" href="/immagini/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/immagini/icona-192.png">
+  <link rel="manifest" href="/worklane.webmanifest">
   <link rel="stylesheet" href="/stile.css">
   <script type="module" src="/js/app.js"></script>
 </head>
 <body>
   <header class="testata">
-    <a class="marchio" href="/"><img src="/immagini/logo.svg" alt="" width="44" height="44">Workline</a>
+    <a class="marchio" href="/"><img src="/immagini/logo.svg" alt="" width="44" height="44">Worklane</a>
+    <button type="button" class="avvisami" id="avvisami"><img src="/immagini/campana.svg" alt="" width="22" height="22"><span>Avvisami</span></button>
   </header>
+  <dialog class="avvisi" id="avvisi" aria-labelledby="titolo-avvisi"></dialog>
 
   <form class="apertura" id="filtri" role="search">
     <div class="invito">
@@ -41,7 +45,15 @@
   </form>
 
   <main>
+    <section class="recenti" id="recenti" aria-labelledby="titolo-recenti" hidden>
+      <div class="intestazione">
+        <h2 id="titolo-recenti">Appena pubblicate</h2>
+        <button type="button" id="tutte-recenti">Vedi tutte</button>
+      </div>
+      <ul class="striscia" id="ultime"></ul>
+    </section>
     <section class="offerte" aria-label="Offerte">
+      <div class="vicinanza" id="vicinanza" hidden></div>
       <div class="conteggio">
         <p id="conteggio" role="status">Carico le offerte…</p>
         <button type="button" id="azzera" hidden>Togli i filtri</button>

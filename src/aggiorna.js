@@ -8,7 +8,7 @@ const ATTESA_MASSIMA = 60_000;
 
 async function scarica(indirizzo) {
   const risposta = await fetch(indirizzo, {
-    headers: { 'User-Agent': 'Workline/0.1' },
+    headers: { 'User-Agent': 'Worklane/0.1' },
     signal: AbortSignal.timeout(ATTESA_MASSIMA),
   });
   if (!risposta.ok) throw new Error(`risposta ${risposta.status}`);
@@ -33,6 +33,7 @@ export async function aggiorna() {
     console.error(`${fonte.nome}: ${fonte.errore}`);
   }
   console.log(`${risultato.aggiornato}: ${risultato.annunci.length} annunci pubblicati`);
+  return risultato.annunci;
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) await aggiorna();

@@ -9,7 +9,7 @@ const MENU = [
   { campo: 'periodo', nome: 'Pagamento', tutte: 'Tutti i pagamenti', voci: { ora: "All'ora", mese: 'Al mese', anno: "All'anno" } },
   { campo: 'area', nome: 'Aperto a', tutte: 'Tutte le zone', voci: { Italia: "Solo dall'Italia", Europa: "Dall'Europa", Mondo: 'Da tutto il mondo' } },
   { campo: 'lingua', nome: 'Lingua', tutte: 'Tutte le lingue', voci: { it: 'In italiano', en: 'In inglese' } },
-  { campo: 'ordine', nome: 'Ordine', tutte: "Prima l'Italia", voci: { data: 'Prima i più recenti' } },
+  { campo: 'ordine', nome: 'Ordine', tutte: "Prima l'Italia", voci: { data: 'Prima i più recenti', vicino: 'Prima i più vicini' } },
 ];
 
 const menuDi = (campo) => document.querySelector(`.menu[data-campo="${campo}"]`);

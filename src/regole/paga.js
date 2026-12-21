@@ -1,4 +1,4 @@
-// La paga si mostra solo se è scritta dalla fonte: Workline non fa mai stime.
+// La paga si mostra solo se è scritta dalla fonte: Worklane non fa mai stime.
 // Ogni paga diventa { min, max, valuta, periodo }, così il sito le mostra tutte allo stesso modo.
 
 const PERIODI = [

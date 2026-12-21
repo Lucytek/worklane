@@ -1,13 +1,13 @@
 <p align="center">
-  <img src="public/immagini/logo.svg" alt="Logo di Workline" width="128">
+  <img src="public/immagini/logo.svg" alt="Logo di Worklane" width="128">
 </p>
 
-<h1 align="center">Workline</h1>
+<h1 align="center">Worklane</h1>
 
 <p align="center">Il lavoro viene a casa tua: posti e commissioni solo da remoto, con il compenso scritto, per chi vive in Italia</p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/Lucytek/workline?style=flat-square" alt="Licenza MIT"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Lucytek/worklane?style=flat-square" alt="Licenza MIT"></a>
   <img src="https://img.shields.io/badge/Node.js-20+-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js 20 o successivo">
   <img src="https://img.shields.io/badge/dipendenze-0-2f4bff?style=flat-square" alt="Nessuna dipendenza">
   <img src="https://img.shields.io/badge/self--hosted-Linux-FCC624?style=flat-square&logo=linux&logoColor=black" alt="Self-hosted su Linux">
@@ -22,7 +22,7 @@
   <a href="#licenza">Licenza</a>
 </p>
 
-Cercare lavoro da casa vuol dire spesso aprire dieci siti, registrarsi a metà di questi e scoprire alla fine che la paga non c'è scritta. Workline raccoglie le offerte in una pagina sola e tiene soltanto quelle che dicono cosa c'è da fare, quanto pagano e come candidarsi. Per consultarlo non serve un account e non si paga nulla.
+Cercare lavoro da casa vuol dire spesso aprire dieci siti, registrarsi a metà di questi e scoprire alla fine che la paga non c'è scritta. Worklane raccoglie le offerte in una pagina sola e tiene soltanto quelle che dicono cosa c'è da fare, quanto pagano e come candidarsi. Per consultarlo non serve un account e non si paga nulla.
 
 ## Vetrina
 
@@ -47,6 +47,9 @@ Cercare lavoro da casa vuol dire spesso aprire dieci siti, registrarsi a metà d
 - **Posti e commissioni.** Oltre agli annunci delle aziende ci sono le richieste di privati, tipo "mi serve qualcuno che faccia questo".
 - **Filtri** per settore, contratto, pagamento, paese e lingua. La ricerca resta nell'indirizzo, quindi si può condividere.
 - **Senza account.** Un'etichetta indica le offerte a cui ci si candida senza registrarsi da nessuna parte.
+- **Appena pubblicate.** Le ultime offerte uscite sono in una fila in cima alla pagina, e ogni scheda dice da quanti giorni è online.
+- **Ordine per vicinanza.** Il lavoro resta da casa, ma si possono vedere prima le offerte che citano una città vicina. La posizione non lascia il browser.
+- **Avvisi.** Scegli i settori e ricevi una notifica quando esce un'offerta nuova, anche a sito chiuso.
 - **Offerte salvate** nel browser, senza passare dal server.
 - **Si aggiorna da solo.** Cerca offerte nuove ogni 30 minuti e le mostra anche a pagina già aperta.
 
@@ -57,7 +60,7 @@ Le fonti sono siti di aziende, portali e forum che si leggono gratis e senza chi
 Serve solo Node.js 20 o successivo.
 
 ```sh
-git clone https://github.com/Lucytek/workline.git && cd workline
+git clone https://github.com/Lucytek/worklane.git && cd worklane
 npm start
 ```
 
@@ -74,27 +77,29 @@ Il sito risponde su `http://localhost:3000`. Al primo avvio la raccolta delle of
 Su Linux con systemd, come servizio che parte da solo:
 
 ```sh
-git clone https://github.com/Lucytek/workline.git ~/workline
-sudo cp -r ~/workline /opt/workline
-sudo useradd --system --no-create-home workline
-sudo mkdir -p /opt/workline/dati
-sudo chown -R workline /opt/workline/dati
-sudo cp /opt/workline/deploy/workline.service /etc/systemd/system/
-sudo systemctl enable --now workline
+git clone https://github.com/Lucytek/worklane.git ~/worklane
+sudo cp -r ~/worklane /opt/worklane
+sudo useradd --system --no-create-home worklane
+sudo mkdir -p /opt/worklane/dati
+sudo chown -R worklane /opt/worklane/dati
+sudo cp /opt/worklane/deploy/worklane.service /etc/systemd/system/
+sudo systemctl enable --now worklane
 ```
 
-- Porta e minuti tra un aggiornamento e l'altro si cambiano in `workline.service`.
+- Porta e minuti tra un aggiornamento e l'altro si cambiano in `worklane.service`.
 - Se `which node` non risponde `/usr/bin/node`, va corretto anche il percorso. Un Node installato nella cartella personale, per esempio con nvm, non è visibile al servizio.
-- `journalctl -u workline` mostra gli aggiornamenti e le fonti che non hanno risposto.
+- `journalctl -u worklane` mostra gli aggiornamenti e le fonti che non hanno risposto.
 - Per aprirlo a internet serve un dominio e un proxy con HTTPS, per esempio Caddy, davanti alla porta 3000.
+- Le notifiche e "Usa la mia posizione" funzionano solo in HTTPS: è una regola dei browser. Su iPhone il sito va prima aggiunto alla schermata Home.
+- `dati/avvisi.json` contiene le iscrizioni agli avvisi e la chiave che firma le notifiche. Il server non lo pubblica; se si cancella, chi era iscritto deve riattivare gli avvisi.
 
 ### Aggiornamento
 
 ```sh
-bash ~/workline/deploy/aggiorna-sito.sh
+bash ~/worklane/deploy/aggiorna-sito.sh
 ```
 
-Scarica le novità, esegue le prove, copia i file in `/opt/workline` e riavvia il sito. Se una prova fallisce si ferma senza toccare il sito. Le offerte già raccolte restano; le modifiche a `config` vanno fatte nel repository, perché quelle fatte a mano in `/opt/workline` verrebbero sovrascritte.
+Scarica le novità, esegue le prove, copia i file in `/opt/worklane` e riavvia il sito. Se una prova fallisce si ferma senza toccare il sito. Le offerte già raccolte restano; le modifiche a `config` vanno fatte nel repository, perché quelle fatte a mano in `/opt/worklane` verrebbero sovrascritte.
 
 ## Struttura
 
@@ -109,18 +114,22 @@ test/      prove delle regole di selezione
 
 | File | Ruolo |
 |---|---|
-| `src/server.js` | Serve il sito e fa partire gli aggiornamenti |
+| `src/server.js` | Avvia il sito e fa partire gli aggiornamenti |
+| `src/richieste.js` | Risponde ai browser: file, offerte, iscrizioni agli avvisi |
+| `src/avvisi/` | Iscrizioni, cifratura e consegna delle notifiche |
 | `src/aggiorna.js` | Scarica le offerte e le salva |
 | `src/raccolta.js` | Unisce le fonti, applica le regole, toglie i doppioni |
 | `src/archivio.js` | Legge e scrive la cartella `dati` |
 | `src/testo.js` | Trasforma gli annunci in testo semplice |
 | `src/fonti/` | Un lettore per ogni tipo di fonte |
-| `src/regole/` | Luogo, qualità, commissioni, categorie e paga |
+| `src/regole/` | Luogo, città, qualità, commissioni, categorie e paga |
 | `public/informazioni.html` | Chi gestisce il sito, rimozioni e privacy |
 | `public/js/app.js` | Collega dati, filtri e pagina |
 | `public/js/filtri.js`, `menu.js` | Ricerca, ordinamento e menu dei filtri |
 | `public/js/pagina.js`, `paga.js` | Schede, offerta aperta e cifre |
 | `public/js/novita.js`, `salvati.js` | Arrivo di offerte nuove e offerte salvate |
+| `public/js/vicinanza.js`, `citta.js` | Città scelta, coordinate e distanze |
+| `public/js/avvisi.js`, `public/servizio.js` | Scelta dei settori e notifiche del browser |
 
 ## Licenza
 

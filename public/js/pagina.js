@@ -27,6 +27,14 @@ function apertoA(annuncio) {
 
 export const dataEOra = (iso) => giornoEOra.format(new Date(iso));
 
+// Si contano i giorni e non le ore, perché molte fonti danno solo la data.
+function quando(iso) {
+  const giorni = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(iso).setHours(0, 0, 0, 0)) / 86_400_000);
+  if (giorni <= 0) return 'Oggi';
+  if (giorni === 1) return 'Ieri';
+  return giorni <= 30 ? `${giorni} giorni fa` : giorno.format(new Date(iso));
+}
+
 export function crea(tag, proprieta = {}, ...figli) {
   const { dati = {}, ...altre } = proprieta;
   const elemento = Object.assign(document.createElement(tag), altre);
@@ -41,7 +49,8 @@ function riquadroPaga(annuncio) {
     crea('span', { textContent: ` ${ogniQuanto(annuncio)}` }));
 }
 
-export function scheda(annuncio, nuova) {
+/** "km" è la distanza dalla città scelta: si passa solo quando l'elenco è in ordine di vicinanza. */
+export function scheda(annuncio, { nuova = false, km = null } = {}) {
   const etichette = [
     annuncio.categoria,
     annuncio.tipo,
@@ -52,9 +61,11 @@ export function scheda(annuncio, nuova) {
     crea('a', { className: 'scheda', href: `#${annuncio.id}`, dati: colore(annuncio) },
       riquadroPaga(annuncio),
       crea('h2', { textContent: annuncio.titolo }),
-      crea('p', { className: 'azienda', textContent: annuncio.azienda }),
+      crea('p', { className: 'azienda' }, annuncio.azienda,
+        crea('span', { className: 'quando', textContent: quando(annuncio.pubblicato) })),
       crea('p', { className: 'etichette' },
         nuova ? crea('span', { className: 'nuova', textContent: 'Nuova' }) : null,
+        km === null ? null : crea('span', { className: 'vicina', textContent: km ? `${annuncio.citta}, ${km} km` : annuncio.citta }),
         ...etichette.map((testo) => crea('span', { textContent: testo })))));
 }
 
@@ -85,6 +96,7 @@ function fatti(annuncio) {
   const voci = [
     ['Dove', annuncio.incontri ? 'Da casa. Il testo parla di incontri dal vivo con la squadra: controlla se sono obbligatori.' : 'Da casa'],
     ['Aperto a', apertoA(annuncio)],
+    ...(annuncio.citta ? [["Città citata nell'annuncio", annuncio.citta]] : []),
     ['Contratto', annuncio.tipo ?? 'Non indicato'],
     ['Settore', annuncio.categoria],
     ['Lingua', LINGUE[annuncio.lingua]],

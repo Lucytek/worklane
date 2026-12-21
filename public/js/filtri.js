@@ -5,6 +5,10 @@ const SPUNTE = ['diretto', 'salvati'];
 const BLOCCO_PER_AZIENDA = 3;
 const POSTI_PER_COMMISSIONE = 3;
 const ORDINE_AREE = ['Italia', 'Europa', 'Mondo'];
+const ULTIME = 8;
+const ULTIME_PER_AZIENDA = 2;
+// Più di qualsiasi distanza tra due città italiane: chi non cita una città viene dopo.
+const OLTRE_OGNI_CITTA = 2000;
 
 export function leggiDaIndirizzo(modulo) {
   const parametri = new URLSearchParams(location.search);
@@ -35,7 +39,20 @@ function semplifica(testo) {
   return testo.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
 }
 
-export function applica(annunci, filtri, salvati) {
+const piuRecente = (a, b) => b.pubblicato.localeCompare(a.pubblicato);
+
+/** Le ultime offerte pubblicate, senza che una sola azienda occupi tutti i posti. */
+export function ultime(annunci) {
+  const perAzienda = new Map();
+  return annunci.toSorted(piuRecente).filter(({ azienda }) => {
+    const numero = (perAzienda.get(azienda) ?? 0) + 1;
+    perAzienda.set(azienda, numero);
+    return numero <= ULTIME_PER_AZIENDA;
+  }).slice(0, ULTIME);
+}
+
+/** "quantoDista" dà i chilometri di un annuncio dalla città scelta, o null. */
+export function applica(annunci, filtri, salvati, quantoDista) {
   const parole = semplifica(filtri.testo).split(/\s+/).filter(Boolean);
   const scelti = annunci.filter((a) => {
     const testo = semplifica(`${a.titolo} ${a.azienda} ${a.categoria} ${a.tipo ?? ''} ${a.estratto}`);
@@ -49,12 +66,18 @@ export function applica(annunci, filtri, salvati) {
       && (!filtri.diretto || a.contatto !== 'account')
       && (!filtri.salvati || salvati.has(a.id));
   });
-  const piuRecente = (a, b) => b.pubblicato.localeCompare(a.pubblicato);
   scelti.sort(piuRecente);
   if (filtri.ordine === 'data') return scelti;
+  if (filtri.ordine === 'vicino') return perVicinanza(scelti, quantoDista);
   const turno = turni(scelti);
   scelti.sort((a, b) => precedenza(a) - precedenza(b) || turno.get(a) - turno.get(b) || piuRecente(a, b));
   return mescola(scelti);
+}
+
+// Prima le città vicine, poi tutta l'Italia, l'Europa e il mondo. A parità restano davanti i più recenti.
+function perVicinanza(annunci, quantoDista) {
+  const lontananza = new Map(annunci.map((a) => [a, quantoDista(a) ?? OLTRE_OGNI_CITTA + ORDINE_AREE.indexOf(a.area)]));
+  return annunci.toSorted((a, b) => lontananza.get(a) - lontananza.get(b));
 }
 
 // Le commissioni sono poche: una ogni tre posti, altrimenti finirebbero in fondo all'elenco.

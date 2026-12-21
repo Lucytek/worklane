@@ -59,6 +59,22 @@ button { cursor: pointer; }
 
 .marchio { display: flex; align-items: center; gap: .4rem; color: inherit; font-size: 1.7rem; font-weight: 800; letter-spacing: -.04em; text-decoration: none; }
 
+.avvisami { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: 0 1.3rem; border: 0; border-radius: 99px; background: var(--testo); color: #fff; font-weight: 700; white-space: nowrap; }
+
+/* Scelta degli avvisi: un riquadro sopra la pagina */
+
+.avvisi { width: min(42rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; border: 0; border-radius: 32px; color: inherit; }
+.avvisi::backdrop { background: #1c1b2e99; }
+.avvisi .interno { padding: clamp(1.4rem, 4vw, 2.2rem); }
+.avvisi h2 { margin: 0; font-size: 1.7rem; font-weight: 800; line-height: 1.1; letter-spacing: -.03em; }
+.avvisi p { margin: .7rem 0 1.2rem; }
+.avvisi .voci { position: static; display: flex; flex-wrap: wrap; width: auto; padding: 0; box-shadow: none; }
+.avvisi .voci label { border-radius: 99px; }
+.avvisi .stato { min-height: 1.5em; font-weight: 600; }
+.avvisi button:disabled { opacity: .45; cursor: default; }
+.avvisi .secondario { background: var(--nebbia); }
+.avvisi .chiudi { padding: .85rem 1rem; border: 0; background: none; font-weight: 700; text-decoration: underline; }
+
 .apertura {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
@@ -173,6 +189,37 @@ button { cursor: pointer; }
 .voci label:hover { box-shadow: inset 0 0 0 2px var(--testo); }
 .voci label:has(:checked) { background: var(--testo); color: #fff; }
 .voci label:has(:focus-visible) { outline: 3px solid var(--blu); outline-offset: 2px; }
+
+/* Ultime offerte: una fila sola che scorre di lato */
+
+.recenti { padding: 1.8rem 0 0; }
+.recenti .intestazione { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 var(--lato); }
+.recenti .intestazione h2 { margin: 0; font-size: 1.5rem; font-weight: 800; letter-spacing: -.025em; }
+.recenti .intestazione button { min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--blu); font-weight: 700; text-decoration: underline; }
+.striscia {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(17.5rem, 80vw);
+  gap: 1rem;
+  margin: 0;
+  padding: .6rem var(--lato) 1.6rem; /* lo spazio sotto lascia vedere l'ombra delle schede */
+  overflow-x: auto;
+  scroll-padding: 0 var(--lato);
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  list-style: none;
+}
+.striscia li { display: grid; scroll-snap-align: start; }
+.recenti:not([hidden]) + .offerte { padding-top: .6rem; }
+
+/* Scelta della città per l'ordine di vicinanza */
+
+.vicinanza { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1rem; margin-bottom: 1.3rem; padding: 1rem 1.3rem; border-radius: 24px; background: var(--nebbia); }
+.vicinanza label { font-weight: 700; }
+.vicinanza select { min-height: 2.75rem; max-width: 100%; margin-left: .4rem; padding: 0 1rem; border: 0; border-radius: 99px; background: #fff; font-weight: 700; }
+.vicinanza button { min-height: 2.75rem; padding: 0 1.2rem; border: 0; border-radius: 99px; background: var(--blu); color: #fff; font-weight: 700; }
+.vicinanza p { flex: 1 1 20rem; margin: 0; }
+
 /* Schede */
 
 .offerte { padding: 1.8rem var(--lato) 3rem; }
@@ -218,6 +265,7 @@ button { cursor: pointer; }
 .paga span { font-weight: 600; white-space: nowrap; }
 .scheda h2 { margin: .8rem 0 0; font-size: 1.1rem; font-weight: 700; line-height: 1.3; }
 .scheda .azienda { margin: .2rem 0 1.1rem; }
+.scheda .quando { display: block; font-size: .9rem; font-weight: 600; }
 
 .etichette { display: flex; flex-wrap: wrap; gap: .35rem; margin: auto 0 0; }
 .etichette span { padding: .2rem .7rem; border-radius: 99px; background: #ffffffb8; font-size: .85rem; font-weight: 600; }
@@ -251,12 +299,13 @@ button { cursor: pointer; }
 }
 
 .etichette .nuova { background: var(--corallo); color: var(--testo); }
+.etichette .vicina { background: var(--testo); color: #fff; }
 
 /* Offerta aperta: prende il posto dell'elenco */
 
 .dettaglio { display: none; padding: 1rem var(--lato) 3rem; overflow-wrap: anywhere; }
 .con-dettaglio .dettaglio { display: block; }
-.con-dettaglio .apertura, .con-dettaglio .offerte { display: none; }
+.con-dettaglio .apertura, .con-dettaglio .recenti, .con-dettaglio .offerte { display: none; }
 
 .indietro { min-height: 2.75rem; margin-bottom: .6rem; padding: 0; border: 0; background: none; color: var(--blu); font-weight: 700; }
 .copertina { padding: clamp(1.4rem, 4vw, 3rem); border-radius: 32px; background: var(--tinta); }
