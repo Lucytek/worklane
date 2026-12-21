@@ -1,5 +1,7 @@
 // Motivi per cui un annuncio non entra in Worklane, anche se la fonte lo dichiara da remoto.
 
+import { inFrasi } from '../testo.js';
+
 // Worklane tiene solo lavori che si fanno restando a casa: basta una trasferta richiesta per uscire.
 const TRASFERTE_RICHIESTE = /(frequent|regular|significant|periodic|extensive|occasional|some|international|overnight|business|required)\w*\s(\w+\s)?travel(?!\s(opportunit|industry|agenc|product|market|compan|brand))|(willing\w*|ability|able|need|expect\w*|open|ready)\s(and (able|ability) )?to\s(occasionally\s)?travel|travel(l?ing)?\s(is\s)?(required|regularly|frequently|occasionally|requirement|as (needed|required))|travel up to|undertake travel|like occasional travel|(disponibilità|disposto|disposta) (a|alle) (trasfert|viaggi|spostament)/i;
 const LAVORO_FUORI_CASA = /motor vehicle record|driver'?s licen[cs]e (is )?required|patente (b|di guida)|automunit|auto propria|(visit\w*|on-?site (visits?|with)) (clients|customers|client sites)|on-?site visits?\b|client sites\b/i;
@@ -36,8 +38,6 @@ const UFFICIO = '\\b(?:office|on-?site|ufficio|in sede)\\b';
 const GIORNI_IN_UFFICIO = new RegExp(`${GIORNI}[^.\\n]{0,40}${UFFICIO}|${UFFICIO}[^.\\n]{0,40}${GIORNI}`, 'i');
 const OGNI_SETTIMANA = /week|settiman/i;
 const PARLA_DI_VIAGGI = /travel|trasfert/i;
-
-const inFrasi = (testo) => testo.split(/(?<=[.!?])\s|\n/);
 
 /** Dice se l'annuncio parla di ritrovi dal vivo con la squadra. */
 export const prevedeIncontri = (descrizione) => INCONTRI.test(descrizione);

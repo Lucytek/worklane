@@ -8,7 +8,7 @@ import { workable } from './fonti/workable.js';
 import { crebs, freelanceboard, portaleLavoro } from './fonti/italiane.js';
 import { hackerNews } from './fonti/hackernews.js';
 import { fonteBacheca } from './fonti/bacheche.js';
-import { areaDiLavoro } from './regole/luogo.js';
+import { areaDiLavoro, escludeItalia } from './regole/luogo.js';
 import { cittaCitata } from './regole/citta.js';
 import { motivoEsclusione, prevedeIncontri } from './regole/qualita.js';
 import { categoria, lingua, tipoDiRapporto } from './regole/classifica.js';
@@ -72,7 +72,7 @@ function valuta(grezzo, fonte, adesso) {
   const codiceLingua = lingua(descrizione);
 
   if (!titolo || !descrizione || !/^https:\/\//.test(grezzo.candidatura ?? '')) return { scarto: 'dati incompleti' };
-  if (!area) return { scarto: "non aperto all'Italia" };
+  if (!area || escludeItalia(descrizione)) return { scarto: "non aperto all'Italia" };
   if (fonte.soloItalia && area !== 'Italia') return { scarto: "non specifico per l'Italia" };
   if (!['it', 'en'].includes(codiceLingua)) return { scarto: 'altra lingua' };
   const motivo = motivoEsclusione(titolo, descrizione)

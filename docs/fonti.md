@@ -59,7 +59,7 @@ Delle commissioni si mostrano l'inizio del testo, l'autore e il collegamento all
 - **Annunci senza compenso.** La paga deve essere scritta dalla fonte: il programma non fa stime, e ignora le cifre non credibili e i benefit.
 - **Posti ibridi, in sede o sul territorio**, anche se la fonte li chiama "remoti".
 - **Trasferte**, anche occasionali, e lavori per cui bisogna trasferirsi all'estero. I ritrovi della squadra non escludono l'annuncio, ma il sito li segnala.
-- **Lavori non aperti all'Italia**, o per cui non è chiaro.
+- **Lavori non aperti all'Italia**, o per cui non è chiaro. Vale anche se la fonte dice "Europa" o "Mondo" ma il testo rifiuta chi vive in Italia.
 - **Richieste di denaro**, sola provvigione, vendite a rete, portali a cui iscriversi, contenuti per adulti.
 - **Testi in altre lingue** oltre a italiano e inglese.
 - **Nelle bacheche**: chi offre i propri servizi, richieste non pagate o pagate solo in percentuale sui ricavi, richieste già concluse o limitate ad altri paesi. Se nel testo non c'è un paese, il sito lo dice.

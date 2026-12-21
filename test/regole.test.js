@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { areaDiLavoro } from '../src/regole/luogo.js';
+import { areaDiLavoro, escludeItalia } from '../src/regole/luogo.js';
 import { motivoEsclusione, prevedeIncontri } from '../src/regole/qualita.js';
 import { categoria, lingua, tipoDiRapporto } from '../src/regole/classifica.js';
 import { eTempoPieno, motivoNonCommissione, tipoDiCommissione } from '../src/regole/commissioni.js';
@@ -25,6 +25,34 @@ test('area: nel dubbio esclude', () => {
   assert.equal(areaDiLavoro(['Romania']), null);
   assert.equal(areaDiLavoro(['Anywhere in France']), null);
   assert.equal(areaDiLavoro(['Dublin'], 'Account Executive Italy'), null);
+});
+
+test("area: scarta chi nel testo rifiuta l'Italia", () => {
+  const rifiuti = [
+    'Please note that we are unable to consider applications from candidates based in France, Italy, or Germany for this role.',
+    'We do not currently hire in Italy or Spain.',
+    "We can't accept applicants from the EU.",
+    'Candidates based in Italy are not eligible.',
+    'Work from anywhere in Europe, except Spain and Italy.',
+    "Aperto a tutta l'Europa, tranne l'Italia e la Francia.",
+    'Al momento non possiamo accettare candidati residenti in Italia.',
+  ];
+  for (const frase of rifiuti) assert.equal(escludeItalia(`Bel lavoro.\n${frase}`), true, frase);
+});
+
+test("area: non scambia altre frasi per un rifiuto dell'Italia", () => {
+  const accettate = [
+    "Note, we won't review job applications from outside Europe.",
+    'Be based in Europe (excluding the UK).',
+    'US$17.50 per hour of recorded audio in Canada and the EU, except Spain, Italy and Poland',
+    'We cannot consider applicants without the right to work in the EU.',
+    'Fluent German speakers based outside of Germany, in France or Italy, may be considered.',
+    'Remote, US and EMEA preferred but not required.',
+    'Excluding bonuses, our team in Europe grew a lot.',
+    'Non è richiesta esperienza. Cerchiamo persone in tutta Italia.',
+    'We are unable to consider applications from candidates based in France.',
+  ];
+  for (const frase of accettate) assert.equal(escludeItalia(frase), false, frase);
 });
 
 test('qualità: esclude ibridi, richieste di denaro e contenuti per adulti', () => {

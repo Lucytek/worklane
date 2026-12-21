@@ -70,3 +70,6 @@ export function impronta(testo) {
   const parte = (n) => (n >>> 0).toString(16).padStart(8, '0');
   return parte(a ^ (a >>> 16)) + parte(b ^ (b >>> 13));
 }
+
+/** Divide un testo in frasi: molte regole valgono solo dentro la stessa frase. */
+export const inFrasi = (testo) => testo.split(/(?<=[.!?])\s|\n/);
